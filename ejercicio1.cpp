@@ -66,6 +66,19 @@ int codigoExiste(const vector<Incidencia>& i, int codigo) {
     return -1;
 }
 
+double solicitarHoras() {
+    double horas;
+    do {
+        cout<<"Horas estimadas: ";
+        cin>>horas;
+        if (horas<=0) {
+            cout<<"\nRango invalido\n";
+        }
+    }while (horas<=0);
+    
+    return horas;
+}
+
 void crearIncidencia(vector<Incidencia>& i) {
     Incidencia n;
 
@@ -81,9 +94,8 @@ void crearIncidencia(vector<Incidencia>& i) {
     getline(cin, n.descripcion);
     cout<<"Desarrollador: ";
     getline(cin, n.desarrollador);
-    cout<<"Horas estimadas: ";
-    cin>>n.horasEstimadas;
-
+    n.horasEstimadas = solicitarHoras();
+    
     i.push_back(n);
     cout<<"\nAgregada exitosamente\n";
 }
@@ -126,8 +138,7 @@ void actualizarIncidencia(vector<Incidencia>& i) {
     getline(cin, i[pos].descripcion);
     cout<<"Desarrollador: ";
     getline(cin, i[pos].desarrollador);
-    cout<<"Horas estimadas: ";
-    cin>>i[pos].horasEstimadas;
+    i[pos].horasEstimadas = solicitarHoras();
 
     cout<<"\nActualizado exitosamente\n";
 }
